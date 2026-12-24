@@ -194,10 +194,8 @@ function convertComment(node: PostcssComment): CssComment {
 
 function splitSelectors(raw: string): string[] {
     if (!raw) return [];
-    return raw
-        .split(',')
-        .map(s => s.trim())
-        .filter(s => s.length > 0);
+    // Selectors can contain commas themselves, e.g. `:is(.a, .b)` or `[data-x="a,b"]`.
+    return postcss.list.comma(raw).filter(s => s.length > 0);
 }
 
 // ---------------------------------------------------------------------------
